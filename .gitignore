@@ -17,6 +17,15 @@ marketops/
 .DS_Store
 Thumbs.db
 
+# Entrega 3: secretos, base local y artefactos generados
+.vercel/
+public/
+test-results/
+output/entrega3-encargado/
+output/entrega3-encargado.zip
+
 # Herramientas y editores
 .vscode/
 .idea/
+
+!**/.env.example

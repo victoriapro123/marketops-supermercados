@@ -39,7 +39,7 @@ nav a[aria-current="page"] {
     color: #963509;
     font-weight: bold;
 }
-nav a:last-child { margin-left: auto; text-decoration: underline; }
+.cerrar-sesion { margin-left: auto; }
 main {
     margin-top: 20px;
     padding: 28px;
@@ -127,4 +127,56 @@ tbody tr:hover { background: #fafaf8; }
     table { font-size: 13px; }
     th, td { padding: 12px 8px; }
     th { font-size: 12px; }
+}
+
+[hidden] { display: none !important; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.marca { display: inline-flex; align-items: center; gap: 9px; font-size: 25px; font-weight: bold; color: #242424; text-decoration: none; letter-spacing: -1px; }
+.marca-icono { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: white; background: #b4400e; font-size: 23px; }
+#usuario { color: #61615c; font-size: 14px; }
+h1 { margin-bottom: 8px; font-size: 25px; }
+.sucursal { margin: 0 0 26px; color: #61615c; font-size: 14px; }
+.titulo-pagina { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.boton { display: inline-block; padding: 10px 19px; background: #b4400e; color: white; font-weight: bold; border-radius: 5px; text-decoration: none; white-space: nowrap; }
+.boton:hover { background: #923209; }
+.cerrar-sesion { padding: 8px 11px; min-height: 39px; border: 0; background: transparent; color: #963509; font-size: 14px; text-decoration: underline; font-weight: normal; }
+.cerrar-sesion:hover { background: #fff0e7; }
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.resumen > div { padding: 16px; border: 1px solid #deded9; border-radius: 6px; background: #fafaf8; }
+.resumen span { color: #61615c; font-size: 13px; }
+.resumen strong { display: block; font-size: 28px; margin-top: 4px; }
+.filtros { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; max-width: none; }
+.filtros > div { flex: 1 1 150px; min-width: 0; }
+.filtros label { display: block; }
+.filtros input, .filtros select { width: 100%; }
+#filtro { margin-left: 0; }
+.secundario { color: #963509; background: white; border-color: #bb805f; }
+.secundario:hover { background: #fff0e7; }
+button:disabled { opacity: .55; cursor: wait; }
+.mensaje { padding: 12px 14px; color: #24633a; background: #eaf4ed; border-radius: 5px; }
+.mensaje.error { background: #fcebe8; color: #a13225; }
+.nota { color: #61615c; font-size: 13px; margin-top: 8px; }
+.descripcion { max-width: 300px; overflow-wrap: anywhere; }
+.paginacion { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.paginacion .nota { text-align: center; }
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { position: fixed; top: 10px; left: 10px; padding: 10px; background: white; z-index: 10; }
+.login-page { min-height: 100vh; display: grid; place-items: center; }
+.login-card { width: 100%; max-width: 430px; padding: 34px; margin: 0; border-top: 4px solid #b4400e; }
+.login-card .marca { margin-bottom: 32px; }
+.login-card h1 { margin-bottom: 24px; }
+.login-card button { width: 100%; }
+.login-card .campo input { width: 100%; }
+@media (max-width: 600px) {
+    .cabecera { align-items: flex-start; }
+    #usuario { max-width: 120px; text-align: right; }
+    .titulo-pagina { flex-direction: column; gap: 0; margin-bottom: 22px; }
+    .titulo-pagina .sucursal { margin-bottom: 14px; }
+    .resumen { grid-template-columns: repeat(2, 1fr); }
+    .cerrar-sesion { margin-left: 0; }
+    nav { align-items: center; }
+    .filtros > div { flex-basis: 100%; }
+    th, td { min-width: 110px; }
+    th:nth-child(2), td.descripcion { min-width: 180px; }
+    .login-card { padding: 28px 22px; }
 }

@@ -1,61 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reportar falla</title>
-    <link rel="stylesheet" href="encargado.css">
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b4400e"><title>Reportar falla | MarketOps</title>
+<link rel="stylesheet" href="encargado.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><script src="encargado-api.js" defer></script><script src="pwa.js" defer></script>
 </head>
-<body>
-    <header>
-
-    <h1>MarketOps</h1>
-
-    <nav aria-label="Menú del encargado">
-        <a href="encargado.html">Mi sucursal</a>
-        <a href="reporte-falla.html" aria-current="page">Reportar falla</a>
-        <a href="historial-local.html">Historial local</a>
-        <a href="index.html">Cerrar sesión</a>
-    </nav>
-
-    </header>
-
-    <main>
-
-    <h2>Reportar falla</h2>
-    <p>Sucursal Centro</p>
-
-    <form id="formularioFalla">
-        <div class="campo">
-            <label for="equipo">Equipo:</label>
-            <select id="equipo" required>
-                <option value="">Seleccione un equipo</option>
-                <option value="Caja 1">Caja 1</option>
-                <option value="Balanza 1">Balanza 1</option>
-                <option value="Impresora 1">Impresora 1</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="descripcion">Descripción de la falla:</label>
-            <textarea id="descripcion" rows="5" required></textarea>
-        </div>
-
-        <div class="campo">
-            <label for="fecha">Fecha del reporte:</label>
-            <input type="date" id="fecha" required>
-        </div>
-
-        <div class="acciones">
-            <input type="submit" value="Enviar reporte">
-            <a href="encargado.html">Cancelar</a>
-        </div>
-    </form>
-
-    <p id="mensaje" role="status"></p>
-
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<body data-page="reporte"><a class="saltar" href="#contenido">Ir al contenido</a><header>
+<div class="cabecera"><a class="marca" href="encargado.html"><span class="marca-icono" aria-hidden="true">M</span> MarketOps</a><span id="usuario"></span></div>
+<nav aria-label="Menú del encargado"><a href="encargado.html">Mi sucursal</a><a href="reporte-falla.html" aria-current="page">Reportar falla</a><a href="historial-local.html">Historial local</a>
+<button type="button" class="cerrar-sesion">Cerrar sesión</button></nav></header><main id="contenido" aria-busy="true"><h1>Reportar falla</h1><p class="sucursal">Cargando sucursal…</p>
+<form id="formularioFalla"><div class="campo"><label for="equipo">Equipo</label><select id="equipo" name="equipoId" required disabled><option value="">Cargando equipos…</option></select></div>
+<div class="campo"><label for="estadoReportado">Estado del equipo</label><select id="estadoReportado" name="estadoReportado" required><option value="con falla">Con falla</option><option value="fuera de servicio">Fuera de servicio</option></select></div>
+<div class="campo"><label for="descripcion">Descripción de la falla</label><textarea id="descripcion" name="descripcion" rows="5" minlength="10" maxlength="2000" required aria-describedby="ayudaDescripcion"></textarea><p id="ayudaDescripcion" class="nota">Entre 10 y 2000 caracteres.</p></div>
+<div class="acciones"><button type="submit" id="enviarReporte" disabled>Enviar reporte</button><a href="encargado.html">Cancelar</a></div></form><p id="mensaje" role="status" aria-live="polite"></p>
+<a id="verHistorial" href="historial-local.html" hidden>Ver en el historial</a><button id="reintentar" class="secundario" type="button" hidden>Volver a cargar</button></main></body></html>

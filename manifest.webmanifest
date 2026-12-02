@@ -1,0 +1,5 @@
+{
+  "name": "MarketOps", "short_name": "MarketOps", "lang": "es", "start_url": "/index.html",
+  "scope": "/", "display": "standalone", "background_color": "#f4f4f2", "theme_color": "#b4400e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,13 @@
+.git
+.vercel
+.env*
+**/.env*
+node_modules
+data
+tmp
+output
+public
+test-results
+marketops
+marketops-anterior-20260903-210959
+CSS

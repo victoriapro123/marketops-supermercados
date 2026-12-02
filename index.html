@@ -1,42 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesion</title>
-    <link rel="stylesheet" href="styles.css">
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b4400e"><title>Iniciar sesión | MarketOps</title>
+<link rel="stylesheet" href="encargado.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><script src="encargado-api.js" defer></script><script src="pwa.js" defer></script>
 </head>
-<body>
-
-    <h1>MarketOps</h1>
-    <h2>Iniciar sesion</h2>
-
-    <form id="formularioLogin">
-        <label for="correo">Correo:</label>
-        <input type="email" id="correo" required>
-
-        <br><br>
-
-        <label for="contrasena">Contraseña:</label>
-        <input type="password" id="contrasena" required>
-
-        <br><br>
-
-        <label for="rol">Rol:</label>
-        <select id="rol" required>
-            <option value="">Seleccione un rol</option>
-            <option value="encargado">Encargado de sucursal</option>
-            <option value="tecnico">Tecnico de soporte</option>
-            <option value="administrador">Administrador</option>
-        </select>
-
-        <br><br>
-
-        <input type="submit" value="Ingresar">
-    </form>
-
-    <p id="mensaje"></p>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<body data-page="login" class="login-page"><main class="login-card">
+<a class="marca" href="encargado.html"><span class="marca-icono" aria-hidden="true">M</span> MarketOps</a><h1>Iniciar sesión</h1><form id="formularioLogin">
+<div class="campo"><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo" autocomplete="username" maxlength="254" required></div>
+<div class="campo"><label for="contrasena">Contraseña</label><input type="password" id="contrasena" name="contrasena" autocomplete="current-password" maxlength="128" required></div>
+<button type="submit" id="ingresar">Ingresar</button></form><p id="mensaje" role="status" aria-live="polite"></p></main></body></html>
