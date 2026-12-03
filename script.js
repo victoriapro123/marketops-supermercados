@@ -55,7 +55,7 @@ if (formulario) {
 var formularioLogin = document.getElementById("formularioLogin");
 
 if (formularioLogin) {
-    formularioLogin.addEventListener("submit", function (evento) {
+    formularioLogin.addEventListener("submit", async function (evento) {
         evento.preventDefault();
 
         var rol = document.getElementById("rol").value;
@@ -65,7 +65,22 @@ if (formularioLogin) {
         }
 
         if (rol == "tecnico") {
-            window.location.href = "pages/tecnico.html";
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        correo: document.getElementById('correo').value,
+                        contrasena: document.getElementById('contrasena').value
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Error al ingresar.');
+                if (result.usuario.rol !== 'tecnico') throw new Error('Esta cuenta no pertenece al Técnico.');
+                window.location.href = 'pages/tecnico.html';
+            } catch (error) {
+                document.getElementById('mensaje').textContent = error.message;
+            }
         }
 
         if (rol == "administrador") {

@@ -21,3 +21,7 @@ Thumbs.db
 .vscode/
 .idea/
 public/
+
+# Integrador local de Entrega 3
+/archivos/
+/instalar-tecnico-e3.mjs

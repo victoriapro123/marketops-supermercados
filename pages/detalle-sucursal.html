@@ -30,7 +30,7 @@
         <div class="tech-breadcrumb">MarketOps <span aria-hidden="true">/</span> Técnico de soporte</div>
         <span class="tech-header-pill">Panel de monitoreo</span>
       </header>
-      <main class="tech-main" x-data="detalleTecnico()">
+      <main class="tech-main">
         <div class="tech-page-heading">
           <p class="tech-eyebrow">SOPORTE TÉCNICO</p>
           <h1>Detalle de sucursal</h1>
@@ -40,50 +40,33 @@
           <div class="tech-section-head"><div><h2 id="equipos-titulo">Equipos de la sucursal</h2><p>Consulta cajas, balanzas e impresoras y revisa su estado.</p></div><a class="tech-action-link" href="historial-incidencias.html">Consultar historial</a></div>
           <div class="tech-controls">
             <div class="tech-field"><label for="sucursal">Sucursal</label>
-              <select id="sucursal" name="sucursal" x-model="sucursal"><option>Centro</option><option>Norte</option><option>Sur</option></select>
+              <select id="sucursal" name="sucursal"></select>
             </div>
           </div>
           <p class="tech-inline-note">
     Equipos de la sucursal:
-    <strong x-text="sucursal"></strong>
+    <strong id="nombreSucursal"></strong>
 </p>
           <div class="tech-table-scroll">
             <table class="tech-table">
               <thead><tr><th scope="col">Equipo</th><th scope="col">Tipo</th><th scope="col">Estado del equipo</th></tr></thead>
                 
-<tbody id="tablaEquipos">
-    <template x-for="equipo in equiposPorSucursal[sucursal]" :key="equipo.id">
-        <tr>
-            <td class="tech-cell-name" x-text="equipo.nombre"></td>
-            <td x-text="equipo.tipo"></td>
-            <td>
-                <select class="tech-table-select"
-                        x-model="equipo.estado"
-                        :aria-label="'Estado de ' + equipo.nombre">
-                    <option>Funcionando</option>
-                    <option>Con falla</option>
-                    <option>Fuera de servicio</option>
-                </select>
-            </td>
-        </tr>
-    </template>
-</tbody>
+<tbody id="tablaEquipos"></tbody>
 
             </table>
           </div>
           
 <div class="tech-footer-actions">
-    <button id="guardarEstados" type="button" @click="guardar()">
+    <button id="guardarEstados" type="button" >
         Guardar cambios
     </button>
-    <p id="mensaje" role="status" aria-live="polite" x-text="mensaje"></p>
+    <p id="mensaje" role="status" aria-live="polite" ></p>
 </div>
 
         </section>
       </main>
     </div>
   </div>
-  <script defer src="../js/detalle-tecnico.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="../js/tecnico-api.js"></script>
 </body>
 </html>
