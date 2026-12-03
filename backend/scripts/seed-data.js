@@ -21,6 +21,11 @@ export async function seedDemo(password = process.env.DEMO_PASSWORD) {
         { _id: ids.centroUser, nombre: 'Camila Soto', correo: 'encargado.centro@marketops.cl', rol: 'encargado', sucursalId: ids.centro, passwordHash, activo: true },
         { _id: ids.norteUser, nombre: 'Diego Rojas', correo: 'encargado.norte@marketops.cl', rol: 'encargado', sucursalId: ids.norte, passwordHash, activo: true }
     ]);
+    await put('usuarios', [{
+        _id: new ObjectId('000000000000000000000103'),
+        nombre: 'Técnico de prueba', correo: 'tecnico@marketops.cl',
+        rol: 'tecnico', sucursalId: null, passwordHash, activo: true
+    }]);
     await put('equipos', [
         { _id: ids.caja, nombre: 'Caja 1', tipo: 'Caja', estado: 'funcionando', sucursalId: ids.centro },
         { _id: ids.balanza, nombre: 'Balanza 1', tipo: 'Balanza', estado: 'con falla', sucursalId: ids.centro },
