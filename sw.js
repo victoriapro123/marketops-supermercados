@@ -20,6 +20,7 @@ self.addEventListener('fetch', function (evento) {
     if (evento.request.method !== 'GET') return;
     const url = new URL(evento.request.url);
     if (url.origin !== self.location.origin) return;
+    if (url.pathname.startsWith('/api/')) return; // Datos de usuarios: solo red, nunca caché
     evento.respondWith(fetch(evento.request).then(respuesta => {
         if (respuesta.ok) {
             const copia = respuesta.clone();
