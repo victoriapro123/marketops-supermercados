@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar falla</title>
+    <link rel="stylesheet" href="/css/encargado.css">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#0f172a"></head>
+<body data-page="reporte">
+    <header>
+
+    <h1>MarketOps</h1>
+
+    <nav aria-label="Menú del encargado">
+        <a href="encargado.html">Mi sucursal</a>
+        <a href="reporte-falla.html" aria-current="page">Reportar falla</a>
+        <a href="historial-local.html">Historial local</a>
+        <button class="cerrar-sesion" type="button">Cerrar sesión</button>
+    </nav>
+
+    </header>
+
+    <main id="contenido" aria-busy="true">
+
+    <h2>Reportar falla</h2>
+    <p class="sucursal"></p><p id="usuario"></p>
+
+    <form id="formularioFalla">
+        <div class="campo">
+            <label for="equipo">Equipo:</label>
+            <select id="equipo" required disabled><option>Cargando equipos…</option></select>
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción de la falla:</label>
+            <textarea id="descripcion" rows="5" required></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="estadoReportado">Estado del equipo</label><select id="estadoReportado" required><option value="con falla">Con falla</option><option value="fuera de servicio">Fuera de servicio</option></select><p>La fecha del reporte se registra automáticamente.</p>
+        </div>
+
+        <div class="acciones">
+            <button id="enviarReporte" disabled>Enviar reporte</button>
+            <a href="encargado.html">Cancelar</a>
+        </div>
+    </form><button id="reintentar" hidden>Reintentar</button><a id="verHistorial" href="historial-local.html" hidden>Ver historial</a>
+
+    <p id="mensaje" role="status"></p>
+
+    <p id="cantidad"></p></main>
+
+    <script src="/js/encargado-api.js"></script>
+<script src="/pwa/register.js"></script></body>
+</html>

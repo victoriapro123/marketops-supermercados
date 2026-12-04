@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial local</title>
+    <link rel="stylesheet" href="/css/encargado.css">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#0f172a"></head>
+<body data-page="historial">
+    <header>
+
+    <h1>MarketOps</h1>
+
+    <nav aria-label="Menú del encargado">
+        <a href="encargado.html">Mi sucursal</a>
+        <a href="reporte-falla.html">Reportar falla</a>
+        <a href="historial-local.html" aria-current="page">Historial local</a>
+        <button class="cerrar-sesion" type="button">Cerrar sesión</button>
+    </nav>
+
+    </header>
+
+    <main id="contenido" aria-busy="true">
+
+    <h2>Historial local</h2>
+    <p class="sucursal"></p><p id="usuario"></p>
+
+    <form id="filtrosHistorial"><label for="desde">Desde</label><input type="date" id="desde"><label for="hasta">Hasta</label><input type="date" id="hasta"><label for="estadoIncidencia">Estado</label><select id="estadoIncidencia"><option value="todas">Todas</option><option value="pendiente">Pendiente</option><option value="resuelta">Resuelta</option></select><button>Filtrar</button><button type="reset">Limpiar</button></form><div class="tabla" role="region" aria-label="Historial de fallas" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>Falla</th>
+                <th>Fecha de reporte</th>
+                <th>Fecha de resolución</th><th>Estado</th>
+            </tr>
+        </thead>
+        <tbody id="incidencias"></tbody>
+    </table>
+    </div>
+
+    <button id="anterior" disabled>Anterior</button><button id="siguiente" disabled>Siguiente</button><p id="mensaje" role="status"></p><p id="cantidad"></p></main>
+    <script src="/js/encargado-api.js"></script>
+<script src="/pwa/register.js"></script></body>
+</html>

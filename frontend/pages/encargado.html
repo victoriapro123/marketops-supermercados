@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi sucursal</title>
+    <link rel="stylesheet" href="/css/encargado.css">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><meta name="theme-color" content="#0f172a"></head>
+<body data-page="equipos">
+    <header>
+
+    <h1>MarketOps</h1>
+
+    <nav aria-label="Menú del encargado">
+        <a href="encargado.html" aria-current="page">Mi sucursal</a>
+        <a href="reporte-falla.html">Reportar falla</a>
+        <a href="historial-local.html">Historial local</a>
+        <button class="cerrar-sesion" type="button">Cerrar sesión</button>
+    </nav>
+
+    </header>
+
+    <main id="contenido" aria-busy="true">
+
+    <h2>Mi sucursal</h2>
+    <p class="sucursal"></p><p id="usuario"></p>
+
+    <p>Total: <span id="totalEquipos">—</span> · Funcionando: <span id="totalFuncionando">—</span> · Con falla: <span id="totalFalla">—</span> · Fuera de servicio: <span id="totalFuera">—</span></p><label for="buscarEquipo">Buscar equipo</label><input id="buscarEquipo" type="search"><label for="ordenEquipos">Ordenar por</label><select id="ordenEquipos"><option value="nombre">Nombre</option><option value="tipo">Tipo</option><option value="estado">Estado</option></select><button id="actualizar" type="button">Actualizar</button><label for="filtro">Filtrar por estado:</label>
+    <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="funcionando">Funcionando</option>
+        <option value="con falla">Con falla</option>
+        <option value="fuera de servicio">Fuera de servicio</option>
+    </select>
+
+    <div class="tabla" role="region" aria-label="Equipos de la sucursal" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>Tipo</th>
+                <th>Estado</th><th>Acciones</th>
+            </tr>
+        </thead>
+        
+<tbody id="equipos"></tbody>
+
+    </table>
+    </div>
+
+    <p id="mensaje" role="status"></p><p id="cantidad"></p></main>
+
+    <script src="/js/encargado-api.js"></script>
+<script src="/pwa/register.js"></script></body>
+</html>
