@@ -1,61 +1,49 @@
-# MarketOps - Entrega 3: Encargado de sucursal
+# MarketOps - Entrega 3 integrada
 
-Módulo del encargado con frontend HTML/CSS/JavaScript, API REST Express y persistencia en MongoDB. Las consultas, el inicio y cierre de sesión y el registro de fallas pasan por el backend. No se usa localStorage para guardar cuentas, permisos ni incidencias.
+Sistema de soporte técnico de supermercados con los módulos de Encargado, Técnico y Administrador. El frontend consume la API Express y los cambios se guardan en MongoDB.
 
-## Ejecutar en tu computador
+## Partes integradas
 
-Requiere Node.js 22 o 24 y conexión a Internet en la primera ejecución.
+- Encargado: inicio y cierre de sesión, equipos de su sucursal, filtros, reporte e historial de fallas.
+- Técnico: panel de sucursales, filtros y ordenamiento, detalle de equipos, actualización de estados e historial y resolución de incidencias.
+- Administrador: listado, creación, edición y eliminación de cuentas, roles, sucursales y control de acceso.
+
+Se integraron los commits `4eb76ca` del Encargado, `4849f8b` de main con el Técnico y `74a3daf` de la rama `entrega3/administrador`. Se conservaron los aportes y se resolvieron los archivos compartidos de autenticación, rutas, carga inicial y publicación.
+
+## Ejecutar
+
+Requiere Node.js 22 o 24.
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-Abrir `http://localhost:3000`. El comando inicia un **proceso real de MongoDB** como replica set local y conserva los datos en `data/mongo`. La primera ejecución descarga el binario oficial. Los accesos se guardan en `tmp/acceso-local.json`, que está excluido de Git y del despliegue. Detener con Ctrl+C.
+Abrir http://localhost:3000. Sin una conexión configurada, el comando inicia un proceso real de MongoDB como replica set y conserva los datos en `data/mongo`. La primera ejecución descarga el binario oficial. El acceso generado se guarda en `tmp/acceso-local.json`, excluido de Git.
 
-Para utilizar MongoDB propio o Atlas, copiar `.env.example` a `.env`, definir `MONGODB_URI`, `MONGODB_DB` y una `DEMO_PASSWORD` de al menos 12 caracteres, y ejecutar:
+Para usar una base propia, copiar `.env.example` a `.env`, definir la conexión, el nombre de la base y la contraseña de carga inicial, y ejecutar `npm run build`, `npm run seed` y `npm start`. MongoDB debe ser Atlas o un replica set porque se usan transacciones. La carga inicial agrega solamente documentos inexistentes y no restablece contraseñas ni borra reportes.
 
-```powershell
-npm run build
-npm run seed
-npm start
-```
+## Estructura publicada
 
-MongoDB debe ser un **replica set** o Atlas: el registro de una incidencia y el cambio de estado se realizan en una sola transacción. `npm run seed` agrega únicamente documentos que no existen; no borra reportes ni restablece contraseñas.
+El frontend utilizado se encuentra en `frontend/`: páginas en `pages`, JavaScript en `js`, estilos en `css` y PWA en `pwa`. `npm run build` genera `public/`. Los archivos antiguos de la raíz quedan como antecedentes; no se publican como aplicaciones alternativas. Los enlaces antiguos se redirigen a las páginas integradas.
 
-## Alcance individual
+La API sigue el flujo rutas → controladores → servicios → repositorios → MongoDB, bajo `backend/src`. `api/index.js` adapta la misma aplicación a Vercel. No se guardan datos del negocio ni sesiones en localStorage.
 
-- Inicio de sesión con contraseña verificada en el servidor y cierre que revoca la sesión.
-- Listado, búsqueda, orden y filtro de equipos de la sucursal asignada a la cuenta.
-- Registro de incidencias con validación, confirmación, fecha/hora del servidor y actualización del estado del equipo.
-- Historial con fechas de reporte y resolución, filtros y paginación.
-- Autorización por rol y sucursal en el servidor; no se confía en parámetros enviados por el navegador.
-- Contraseñas con scrypt; sesiones con token aleatorio de 256 bits, hash en MongoDB, expiración y cookie HttpOnly; protección CSRF y límite de intentos de acceso.
-- Interfaz adaptable a escritorio y móvil; no almacena respuestas privadas en el service worker.
-
-El encargado crea y consulta incidencias. La administración de usuarios (incluida la eliminación), la resolución de incidencias y el cambio manual de estados corresponden a los módulos de administrador y técnico del grupo. Este paquete publica solamente las vistas del encargado y el acceso compartido. Los archivos anteriores de otros roles se conservan en el repositorio.
-
-## Arquitectura
-
-`backend/src/routes` → `controllers` → `services` → `repositories` → MongoDB.
-
-Los controladores reciben HTTP, los servicios validan reglas y permisos, y los repositorios realizan las consultas. Documentación de endpoints y contrato de datos en [docs/INTEGRACION.md](docs/INTEGRACION.md).
-
-## Verificar
+## Comprobaciones
 
 ```powershell
 npm test
 npm run test:e2e
-npm run db:inspect
 ```
 
-`npm test` utiliza una base aislada y comprueba permisos, persistencia, transacciones e invalidación de sesiones. `test:e2e` requiere iniciar antes `npm run dev` y tener Chrome instalado (o `BROWSER_CHANNEL=msedge`). Comprueba el recorrido navegador → API → MongoDB y genera capturas y evidencias sin secretos.
+Las pruebas de API usan bases aisladas de MongoDB. La prueba de navegador usa Chrome, crea y limpia sus propios datos y comprueba los tres roles, la persistencia y las vistas de escritorio y móvil. `npm run test:ui` conserva la prueba de interfaz con respuestas simuladas del administrador; no reemplaza la prueba completa.
 
-## Publicación y entrega
+## Publicación
 
-- [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md): Vercel, MongoDB Atlas y alternativa EC2 con Docker.
-- [docs/ENTREGA3.md](docs/ENTREGA3.md): requisitos, supuestos y límites de esta parte.
-- [docs/GUION-VIDEO.md](docs/GUION-VIDEO.md): segmento del encargado y demostración de cambios en MongoDB.
-- `npm run package:entrega`: prepara una copia limpia para compartir, sin secretos, base local ni dependencias.
+Sitio: https://marketops-encargado-e3.vercel.app
 
-La pauta E3 solicita backend en EC2. Vercel es la opción de publicación solicitada para este módulo; no acredita por sí solo el requisito de EC2. El video grupal debe mostrar también los roles del resto del equipo y durar entre 3 y 10 minutos.
+El proyecto de Vercel mantiene su nombre original, pero sirve la integración de los tres roles. La conexión a Atlas y los accesos no se guardan en el repositorio. El titular los tiene en `tmp/acceso-vercel.json`.
+
+Ver `docs/INTEGRACION_E3.md` para los cambios y resultados de esta integración. Los documentos individuales conservan el alcance y las verificaciones de sus respectivas versiones.
+
+La pauta exige backend en EC2. Esta publicación se realiza en Vercel por solicitud del usuario. Los archivos de despliegue EC2 se incluyen como preparación; no son evidencia de una instalación ejecutada en AWS. El video grupal debe mostrar todas las funcionalidades y los cambios en MongoDB y durar entre 3 y 10 minutos.

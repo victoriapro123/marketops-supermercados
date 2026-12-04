@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b4400e"><title>Historial local | MarketOps</title>
+<link rel="stylesheet" href="/css/encargado.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><script src="/js/encargado-api.js" defer></script><script src="/pwa/register.js" defer></script>
+</head>
+<body data-page="historial"><a class="saltar" href="#contenido">Ir al contenido</a><header>
+<div class="cabecera"><a class="marca" href="encargado.html"><span class="marca-icono" aria-hidden="true">M</span> MarketOps</a><span id="usuario"></span></div>
+<nav aria-label="Menú del encargado"><a href="encargado.html">Mi sucursal</a><a href="reporte-falla.html">Reportar falla</a><a href="historial-local.html" aria-current="page">Historial local</a>
+<button type="button" class="cerrar-sesion">Cerrar sesión</button></nav></header><main id="contenido" aria-busy="true"><h1>Historial local</h1><p class="sucursal">Cargando sucursal…</p>
+<form id="filtrosHistorial" class="filtros"><div><label for="estadoIncidencia">Estado</label><select id="estadoIncidencia"><option value="todas">Todas</option><option value="pendiente">Pendientes</option><option value="resuelta">Resueltas</option></select></div>
+<div><label for="desde">Desde</label><input id="desde" type="date"></div><div><label for="hasta">Hasta</label><input id="hasta" type="date"></div><button type="submit" id="filtrar">Filtrar</button><button type="reset" class="secundario">Limpiar</button></form><p id="mensaje" role="status" aria-live="polite"></p>
+<div class="tabla" role="region" aria-label="Historial de incidencias" tabindex="0"><table><thead><tr><th scope="col">Equipo</th><th scope="col">Falla</th><th scope="col">Fecha de reporte</th><th scope="col">Fecha de resolución</th><th scope="col">Estado</th></tr></thead><tbody id="incidencias"><tr><td colspan="5">Cargando historial…</td></tr></tbody></table></div>
+<div class="paginacion"><button id="anterior" class="secundario" type="button" disabled>Anterior</button><p id="cantidad" class="nota" aria-live="polite"></p><button id="siguiente" class="secundario" type="button" disabled>Siguiente</button></div></main></body></html>

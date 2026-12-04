@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b4400e"><title>Reportar falla | MarketOps</title>
+<link rel="stylesheet" href="/css/encargado.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><script src="/js/encargado-api.js" defer></script><script src="/pwa/register.js" defer></script>
+</head>
+<body data-page="reporte"><a class="saltar" href="#contenido">Ir al contenido</a><header>
+<div class="cabecera"><a class="marca" href="encargado.html"><span class="marca-icono" aria-hidden="true">M</span> MarketOps</a><span id="usuario"></span></div>
+<nav aria-label="Menú del encargado"><a href="encargado.html">Mi sucursal</a><a href="reporte-falla.html" aria-current="page">Reportar falla</a><a href="historial-local.html">Historial local</a>
+<button type="button" class="cerrar-sesion">Cerrar sesión</button></nav></header><main id="contenido" aria-busy="true"><h1>Reportar falla</h1><p class="sucursal">Cargando sucursal…</p>
+<form id="formularioFalla"><div class="campo"><label for="equipo">Equipo</label><select id="equipo" name="equipoId" required disabled><option value="">Cargando equipos…</option></select></div>
+<div class="campo"><label for="estadoReportado">Estado del equipo</label><select id="estadoReportado" name="estadoReportado" required><option value="con falla">Con falla</option><option value="fuera de servicio">Fuera de servicio</option></select></div>
+<div class="campo"><label for="descripcion">Descripción de la falla</label><textarea id="descripcion" name="descripcion" rows="5" minlength="10" maxlength="2000" required aria-describedby="ayudaDescripcion"></textarea><p id="ayudaDescripcion" class="nota">Entre 10 y 2000 caracteres.</p></div>
+<div class="acciones"><button type="submit" id="enviarReporte" disabled>Enviar reporte</button><a href="encargado.html">Cancelar</a></div></form><p id="mensaje" role="status" aria-live="polite"></p>
+<a id="verHistorial" href="historial-local.html" hidden>Ver en el historial</a><button id="reintentar" class="secundario" type="button" hidden>Volver a cargar</button></main></body></html>

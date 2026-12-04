@@ -1,3 +1,5 @@
+> Registro del módulo individual del Encargado. Para el estado integrado posterior, consultar `INTEGRACION_E3.md`.
+
 # Entrega 3 - Parte del Encargado de sucursal
 
 ## Alcance confirmado

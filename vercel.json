@@ -4,6 +4,16 @@
   "installCommand": "MONGOMS_DISABLE_POSTINSTALL=1 npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/encargado.html", "destination": "/pages/encargado.html", "permanent": false },
+    { "source": "/reporte-falla.html", "destination": "/pages/reporte-falla.html", "permanent": false },
+    { "source": "/historial-local.html", "destination": "/pages/historial-local.html", "permanent": false },
+    { "source": "/tecnico.html", "destination": "/pages/tecnico.html", "permanent": false },
+    { "source": "/detalle-sucursal.html", "destination": "/pages/detalle-sucursal.html", "permanent": false },
+    { "source": "/historial-incidencias.html", "destination": "/pages/historial-incidencias.html", "permanent": false },
+    { "source": "/admin.html", "destination": "/pages/admin.html", "permanent": false },
+    { "source": "/administrador.html", "destination": "/pages/admin.html", "permanent": false }
+  ],
   "rewrites": [{ "source": "/api/:path*", "destination": "/api" }],
   "headers": [{
     "source": "/(.*)",

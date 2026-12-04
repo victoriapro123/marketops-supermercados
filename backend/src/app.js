@@ -24,6 +24,12 @@ app.use('/api', async (_req, _res, next) => {
 }, api);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));
 const publicDir = fileURLToPath(new URL('../../', import.meta.url));
+for (const name of ['encargado', 'reporte-falla', 'historial-local', 'tecnico', 'detalle-sucursal', 'historial-incidencias', 'admin', 'administrador']) {
+    app.get(`/${name}.html`, (req, res) => {
+        const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+        res.redirect(302, `/pages/${name === 'administrador' ? 'admin' : name}.html${query}`);
+    });
+}
 app.use(express.static(path.join(publicDir, 'public'), { index: 'index.html', etag: false, maxAge: 0 }));
 app.use((_req, res) => res.status(404).send('Página no encontrada.'));
 app.use((error, _req, res, _next) => {

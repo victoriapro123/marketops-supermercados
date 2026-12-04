@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b4400e"><title>Mi sucursal | MarketOps</title>
+<link rel="stylesheet" href="/css/encargado.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/pwa/manifest.webmanifest"><script src="/js/encargado-api.js" defer></script><script src="/pwa/register.js" defer></script>
+</head>
+<body data-page="equipos"><a class="saltar" href="#contenido">Ir al contenido</a><header>
+<div class="cabecera"><a class="marca" href="encargado.html"><span class="marca-icono" aria-hidden="true">M</span> MarketOps</a><span id="usuario"></span></div>
+<nav aria-label="Menú del encargado"><a href="encargado.html" aria-current="page">Mi sucursal</a><a href="reporte-falla.html">Reportar falla</a><a href="historial-local.html">Historial local</a>
+<button type="button" class="cerrar-sesion">Cerrar sesión</button></nav></header><main id="contenido" aria-busy="true">
+<div class="titulo-pagina"><div><h1>Mi sucursal</h1><p class="sucursal">Cargando sucursal…</p></div><a class="boton" href="reporte-falla.html">Reportar falla</a></div>
+<div class="resumen" aria-label="Resumen de equipos">
+<div><span>Equipos</span><strong id="totalEquipos">—</strong></div><div><span>Funcionando</span><strong id="totalFuncionando">—</strong></div><div><span>Con falla</span><strong id="totalFalla">—</strong></div><div><span>Fuera de servicio</span><strong id="totalFuera">—</strong></div></div>
+<div class="filtros"><div><label for="buscarEquipo">Buscar equipo</label><input id="buscarEquipo" type="search" placeholder="Nombre o tipo"></div>
+<div><label for="filtro">Estado</label><select id="filtro"><option value="todos">Todos</option><option value="funcionando">Funcionando</option><option value="con falla">Con falla</option><option value="fuera de servicio">Fuera de servicio</option></select></div>
+<div><label for="ordenEquipos">Ordenar por</label><select id="ordenEquipos"><option value="nombre">Nombre</option><option value="estado">Estado</option></select></div>
+<button id="actualizar" class="secundario" type="button">Actualizar</button></div><p id="mensaje" role="status" aria-live="polite"></p>
+<div class="tabla" role="region" aria-label="Equipos de la sucursal" tabindex="0"><table><thead><tr><th scope="col">Equipo</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead><tbody id="equipos"><tr><td colspan="4">Cargando equipos…</td></tr></tbody></table></div><p id="cantidad" class="nota" aria-live="polite"></p></main></body></html>

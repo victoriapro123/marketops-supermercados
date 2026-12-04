@@ -21,5 +21,5 @@ async function tree(folder) {
     }
 }
 for (const file of files) await copy(file);
-for (const folder of ['backend', 'api', 'scripts', 'tests', 'docs', 'deploy']) await tree(folder);
+for (const folder of ['backend', 'api', 'frontend', 'scripts', 'tests', 'docs', 'deploy']) await tree(folder);
 console.log('Copia limpia preparada en output/entrega3-encargado/codigo.');

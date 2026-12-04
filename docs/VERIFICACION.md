@@ -1,3 +1,5 @@
+> Registro del módulo individual del Encargado. Para el estado integrado posterior, consultar `INTEGRACION_E3.md`.
+
 # Verificación de la parte Encargado
 
 Fecha: 2 de diciembre de 2026, America/Santiago.

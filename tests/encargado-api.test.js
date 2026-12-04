@@ -150,9 +150,10 @@ test('sesiones vencidas y usuarios desactivados pierden acceso inmediatamente', 
     await db.collection('sesiones').updateMany({ usuarioId: ids.centroUser }, { $set: { expiresAt: new Date(0) } });
     assert.equal((await call('/api/auth/me', { session: expired })).status, 401);
 });
-test('no se publican fuentes, secretos ni vistas ajenas al paquete encargado', async () => {
+test('no se publican fuentes ni secretos; las vistas integradas se sirven desde pages', async () => {
     const home = await fetch(base); assert.equal(home.status, 200); assert.match(await home.text(), /Iniciar sesión/);
-    for (const path of ['/.env.local', '/backend/src/config/database.js', '/package.json', '/tecnico.html', '/admin.html']) assert.equal((await fetch(base + path)).status, 404);
+    for (const path of ['/.env.local', '/backend/src/config/database.js', '/package.json']) assert.equal((await fetch(base + path)).status, 404);
+    for (const path of ['/pages/encargado.html', '/pages/tecnico.html', '/pages/admin.html']) assert.equal((await fetch(base + path)).status, 200);
 });
 test('repetir la carga inicial no borra reportes ni restablece estados', async () => {
     const before = await db.collection('incidencias').countDocuments();
