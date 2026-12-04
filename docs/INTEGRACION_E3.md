@@ -33,4 +33,8 @@ Proyecto existente: `marketops-encargado-e3`, equipo `victoriaprodriguezs-5615s-
 
 La conexión y los accesos se conservan fuera de Git. Se preparan las cuentas ficticias de técnico y administrador en la misma base de la demostración, conservando el acceso sencillo que solicitó el titular. El resultado de las comprobaciones de producción se registra en `output/integracion-e3/vercel/`.
 
+Publicación verificada: deployment `dpl_DGzRuiUSudUhxRVr1gbdTxeo1ec2`, estado Ready, con el código de ejecución de `dbf2330`. Se repitió el recorrido real en la URL pública: nueve comprobaciones aprobadas, cero errores JavaScript y persistencia confirmada directamente en Atlas. Se probaron las siete vistas en móvil y escritorio, los permisos, el cierre de sesión y los estilos de los tres roles. Los logs de esta publicación no registraron errores del servidor durante la comprobación.
+
+La primera publicación detectó una exclusión de estilos causada por un patrón de archivos heredado. Se corrigió la exclusión y se agregó una comprobación del tipo de contenido CSS antes del recorrido. También se ajustó la prueba para esperar la carga de la sesión antes de pulsar Cerrar sesión después de una redirección por rol.
+
 EC2 y el video grupal siguen siendo entregables que deben acreditarse aparte. Esta integración y publicación no se presentan como evidencia de un despliegue AWS ni de un video completo de los tres roles.

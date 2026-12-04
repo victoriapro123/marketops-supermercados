@@ -50,6 +50,9 @@ async function login(email, expected, key = access.contrasena) {
     await expect(page).toHaveURL(new RegExp(`/pages/${expected}\\.html`));
 }
 async function logout(selector) {
+    if (await page.locator('#contenido').count()) {
+        await expect(page.locator('#contenido')).toHaveAttribute('aria-busy', 'false');
+    }
     await page.locator(selector).click();
     await expect(page).toHaveURL(/\/index\.html/);
 }
