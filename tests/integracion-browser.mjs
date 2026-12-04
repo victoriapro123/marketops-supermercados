@@ -57,6 +57,12 @@ async function capture(name) {
     await page.screenshot({ path: `${folder}/${name}.png`, fullPage: true });
 }
 try {
+    for (const asset of ['/css/encargado.css', '/css/admin.css', '/css/tecnico.css', '/css/styles.css']) {
+        const response = await fetch(base + asset);
+        expect(response.status, asset).toBe(200);
+        expect(response.headers.get('content-type'), asset).toMatch(/^text\/css/);
+    }
+    checks.push('Los estilos de los tres roles se publican con el tipo de contenido correcto');
     await page.goto(`${base}/pages/encargado.html`);
     await expect(page).toHaveURL(/index\.html/);
     await login(access.correoAdmin || 'admin@marketops.cl', 'admin');
