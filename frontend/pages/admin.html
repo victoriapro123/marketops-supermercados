@@ -19,7 +19,7 @@
             <nav class="admin-nav" aria-label="Secciones">
                 <p class="admin-menu-label">MENÚ</p>
                 <a href="admin.html" aria-current="page">Gestión de usuarios</a>
-                
+
             </nav>
             <p class="admin-sidebar-note">Gestión de usuarios</p>
         </aside>
@@ -58,7 +58,7 @@
                 <section class="admin-panel admin-form-panel" id="formularioNuevoUsuario" aria-labelledby="tituloFormulario">
                     <div class="admin-panel-head"><div><h3 id="tituloFormulario">Agregar usuario</h3><p>Completa los datos del usuario.</p></div></div>
                     <form id="formularioUsuario">
-                        
+
                         <div class="admin-form-grid">
                             <div class="admin-field"><label for="nombreUsuario">Nombre completo *</label><input type="text" name="nombre" id="nombreUsuario" minlength="3" maxlength="80" required placeholder="Ej.: María González" autocomplete="name"></div>
                             <div class="admin-field"><label for="correoUsuario">Correo electrónico *</label><input type="email" name="correo" id="correoUsuario" required maxlength="120" placeholder="nombre@marketops.cl" autocomplete="email"></div>
@@ -67,7 +67,7 @@
                         </div>
                         <div class="admin-form-grid"><div class="admin-field"><label for="contrasenaUsuario">Contraseña</label><input id="contrasenaUsuario" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><small>Entre 12 y 128 caracteres. Al editar, dejar vacía conserva la actual.</small></div><div class="admin-field"><label for="activoUsuario">Acceso</label><select id="activoUsuario"><option value="true">Activo</option><option value="false">Desactivado</option></select></div></div><p class="admin-form-help">* Los campos marcados son obligatorios.</p>
                         <div class="admin-form-actions"><button id="guardarUsuario" type="submit" class="admin-primary">Guardar usuario</button><button type="button" class="admin-secondary" id="cancelarEdicion">Limpiar</button></div>
-                        
+
                     </form>
                 </section>
                 <footer class="admin-footer">MarketOps</footer>
