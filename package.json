@@ -1,5 +1,5 @@
 {
-  "name": "marketops-encargado-entrega3",
+  "name": "marketops-entrega3",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
     "start": "node backend/src/server.js",
     "dev": "node scripts/dev.mjs",
     "seed": "node backend/scripts/seed.js",
-    "test": "node --test --test-concurrency=1 tests/api.test.js",
+    "test": "node --test tests/user.test.js tests/interface.test.js",
+    "test:integration": "node --test tests/api.test.js",
     "test:e2e": "node tests/browser.mjs",
-    "db:inspect": "node scripts/inspect-db.mjs",
-    "package:entrega": "node scripts/package.mjs"
+    "db:inspect": "node scripts/inspect-db.mjs"
   },
   "dependencies": {
     "@vercel/functions": "^3.12.0",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "jsdom": "^31.0.1",
     "mongodb-memory-server": "^11.4.0"
   }
 }

@@ -1,0 +1,16 @@
+[Unit]
+Description=MarketOps Express
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/marketops
+EnvironmentFile=/home/ubuntu/marketops/.env
+ExecStart=/usr/bin/node backend/src/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

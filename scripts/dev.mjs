@@ -7,7 +7,7 @@ if (!process.env.MONGODB_URI) {
     const { MongoMemoryReplSet } = await import('mongodb-memory-server');
     await mkdir('data/mongo', { recursive: true });
     mongo = await MongoMemoryReplSet.create({
-        binary: { version: '8.0.17' },
+        binary: { version: process.env.MONGOMS_VERSION || '8.0.17' },
         instanceOpts: [{ dbPath: `${process.cwd()}/data/mongo`, port: 27018 }],
         replSet: { count: 1, name: 'rs0', storageEngine: 'wiredTiger' }
     });
@@ -20,7 +20,7 @@ let saved = {};
 try { saved = JSON.parse(await readFile('tmp/acceso-local.json', 'utf8')); } catch {}
 if (!process.env.DEMO_PASSWORD) process.env.DEMO_PASSWORD = saved.contrasena || randomBytes(18).toString('base64url');
 await writeFile('tmp/acceso-local.json', JSON.stringify({
-    correo: 'encargado.centro@marketops.cl', contrasena: process.env.DEMO_PASSWORD,
+    correo: 'admin@marketops.cl', contrasena: process.env.DEMO_PASSWORD,
     mongodbUri: process.env.MONGODB_URI, database: process.env.MONGODB_DB || 'marketops'
 }, null, 2));
 const { seedDemo } = await import('../backend/scripts/seed-data.js');
