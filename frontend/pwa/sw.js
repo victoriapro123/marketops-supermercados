@@ -1,4 +1,4 @@
-const CACHE = 'marketops-e3-integrado-v2';
+const CACHE = 'marketops-e3-integrado-v3';
 const FILES = ['/index.html', '/css/encargado.css', '/css/styles.css', '/css/admin.css',
     '/js/admin.js', '/js/encargado-api.js', '/pages/admin.html', '/pages/encargado.html',
     '/pages/reporte-falla.html', '/pages/historial-local.html', '/pages/tecnico.html',

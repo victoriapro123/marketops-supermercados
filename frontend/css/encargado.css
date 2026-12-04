@@ -2,8 +2,8 @@
 body {
     margin: 0;
     padding: 32px 24px;
-    background: #f4f4f2;
-    color: #242424;
+    background: #f3f6fb;
+    color: #15263d;
     font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
@@ -12,12 +12,12 @@ header, main {
     max-width: 1000px;
     margin: 0 auto;
     background: white;
-    border: 1px solid #deded9;
+    border: 1px solid #e3e9f1;
     border-radius: 8px;
 }
 header {
     padding: 22px 28px 18px;
-    border-top: 4px solid #c34a15;
+    border-top: 4px solid #286ce0;
 }
 h1 {
     margin: 0 0 18px;
@@ -25,18 +25,18 @@ h1 {
     letter-spacing: -1px;
 }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
-a { color: #a33a0c; text-underline-offset: 3px; }
+a { color: #185eae; text-underline-offset: 3px; }
 nav a {
     padding: 9px 13px;
     border-radius: 5px;
-    color: #474747;
+    color: #374e68;
     font-size: 14px;
     text-decoration: none;
 }
-nav a:hover { background: #f1f1ef; }
+nav a:hover { background: #eff5ff; }
 nav a[aria-current="page"] {
-    background: #fff0e7;
-    color: #963509;
+    background: #eff5ff;
+    color: #185eae;
     font-weight: bold;
 }
 .cerrar-sesion { margin-left: auto; }
@@ -48,7 +48,7 @@ main {
 h2 { margin: 0 0 8px; font-size: 23px; }
 main > p:first-of-type {
     margin: 0 0 26px;
-    color: #61615c;
+    color: #63758b;
     font-size: 14px;
 }
 label {
@@ -61,10 +61,10 @@ input, select, textarea, button {
     max-width: 100%;
     min-height: 42px;
     padding: 9px 11px;
-    border: 1px solid #aaa;
+    border: 1px solid #cdd8e5;
     border-radius: 5px;
     background: white;
-    color: #242424;
+    color: #15263d;
     font: inherit;
 }
 #filtro { margin-left: 10px; }
@@ -82,29 +82,29 @@ textarea { display: block; resize: vertical; }
 }
 input[type="submit"], button {
     padding: 10px 19px;
-    border-color: #b4400e;
-    background: #b4400e;
+    border-color: #286ce0;
+    background: #286ce0;
     color: white;
     font-weight: bold;
     cursor: pointer;
 }
-input[type="submit"]:hover, button:hover { background: #923209; }
+input[type="submit"]:hover, button:hover { background: #1954b8; }
 .tabla {
     overflow-x: auto;
     margin-top: 24px;
-    border: 1px solid #d9d9d3;
+    border: 1px solid #e3eaf2;
     border-radius: 6px;
 }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td {
     padding: 15px 16px;
-    border-bottom: 1px solid #e7e7e2;
+    border-bottom: 1px solid #edf1f6;
     text-align: left;
     vertical-align: middle;
 }
-th { background: #f5f5f2; color: #55554e; font-size: 13px; }
+th { background: #f7f9fc; color: #5b7089; font-size: 13px; }
 tbody tr:last-child td { border-bottom: 0; }
-tbody tr:hover { background: #fafaf8; }
+tbody tr:hover { background: #f8fbff; }
 .estado {
     display: inline-block;
     padding: 4px 9px;
@@ -112,12 +112,12 @@ tbody tr:hover { background: #fafaf8; }
     font-size: 13px;
     line-height: 1.4;
 }
-.funcionando { background: #eaf4ed; color: #24633a; }
-.falla { background: #fff2d9; color: #795000; }
-.fuera { background: #fcebe8; color: #a13225; }
+.funcionando { background: #ddf7ec; color: #126347; }
+.falla { background: #fff0d6; color: #87570c; }
+.fuera { background: #fce8eb; color: #ae263e; }
 #mensaje { font-weight: bold; }
 #mensaje:empty { display: none; }
-:focus-visible { outline: 2px solid #a33a0c; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #185eae; outline-offset: 3px; }
 @media (max-width: 600px) {
     body { padding: 16px 12px; }
     header, main { padding: 20px 16px; }
@@ -131,38 +131,38 @@ tbody tr:hover { background: #fafaf8; }
 
 [hidden] { display: none !important; }
 .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.marca { display: inline-flex; align-items: center; gap: 9px; font-size: 25px; font-weight: bold; color: #242424; text-decoration: none; letter-spacing: -1px; }
-.marca-icono { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: white; background: #b4400e; font-size: 23px; }
-#usuario { color: #61615c; font-size: 14px; }
+.marca { display: inline-flex; align-items: center; gap: 9px; font-size: 25px; font-weight: bold; color: #15263d; text-decoration: none; letter-spacing: -1px; }
+.marca-icono { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: white; background: #286ce0; font-size: 23px; }
+#usuario { color: #63758b; font-size: 14px; }
 h1 { margin-bottom: 8px; font-size: 25px; }
-.sucursal { margin: 0 0 26px; color: #61615c; font-size: 14px; }
+.sucursal { margin: 0 0 26px; color: #63758b; font-size: 14px; }
 .titulo-pagina { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-.boton { display: inline-block; padding: 10px 19px; background: #b4400e; color: white; font-weight: bold; border-radius: 5px; text-decoration: none; white-space: nowrap; }
-.boton:hover { background: #923209; }
-.cerrar-sesion { padding: 8px 11px; min-height: 39px; border: 0; background: transparent; color: #963509; font-size: 14px; text-decoration: underline; font-weight: normal; }
-.cerrar-sesion:hover { background: #fff0e7; }
+.boton { display: inline-block; padding: 10px 19px; background: #286ce0; color: white; font-weight: bold; border-radius: 5px; text-decoration: none; white-space: nowrap; }
+.boton:hover { background: #1954b8; }
+.cerrar-sesion { padding: 8px 11px; min-height: 39px; border: 0; background: transparent; color: #185eae; font-size: 14px; text-decoration: underline; font-weight: normal; }
+.cerrar-sesion:hover { background: #eff5ff; }
 .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
-.resumen > div { padding: 16px; border: 1px solid #deded9; border-radius: 6px; background: #fafaf8; }
-.resumen span { color: #61615c; font-size: 13px; }
+.resumen > div { padding: 16px; border: 1px solid #e3e9f1; border-radius: 6px; background: #f8fbff; }
+.resumen span { color: #63758b; font-size: 13px; }
 .resumen strong { display: block; font-size: 28px; margin-top: 4px; }
 .filtros { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; max-width: none; }
 .filtros > div { flex: 1 1 150px; min-width: 0; }
 .filtros label { display: block; }
 .filtros input, .filtros select { width: 100%; }
 #filtro { margin-left: 0; }
-.secundario { color: #963509; background: white; border-color: #bb805f; }
-.secundario:hover { background: #fff0e7; }
+.secundario { color: #185eae; background: white; border-color: #d5e5fa; }
+.secundario:hover { background: #eff5ff; }
 button:disabled { opacity: .55; cursor: wait; }
-.mensaje { padding: 12px 14px; color: #24633a; background: #eaf4ed; border-radius: 5px; }
-.mensaje.error { background: #fcebe8; color: #a13225; }
-.nota { color: #61615c; font-size: 13px; margin-top: 8px; }
+.mensaje { padding: 12px 14px; color: #126347; background: #ddf7ec; border-radius: 5px; }
+.mensaje.error { background: #fce8eb; color: #ae263e; }
+.nota { color: #63758b; font-size: 13px; margin-top: 8px; }
 .descripcion { max-width: 300px; overflow-wrap: anywhere; }
 .paginacion { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
 .paginacion .nota { text-align: center; }
 .saltar { position: absolute; left: -9999px; }
 .saltar:focus { position: fixed; top: 10px; left: 10px; padding: 10px; background: white; z-index: 10; }
 .login-page { min-height: 100vh; display: grid; place-items: center; }
-.login-card { width: 100%; max-width: 430px; padding: 34px; margin: 0; border-top: 4px solid #b4400e; }
+.login-card { width: 100%; max-width: 430px; padding: 34px; margin: 0; border-top: 4px solid #286ce0; }
 .login-card .marca { margin-bottom: 32px; }
 .login-card h1 { margin-bottom: 24px; }
 .login-card button { width: 100%; }
@@ -180,3 +180,14 @@ button:disabled { opacity: .55; cursor: wait; }
     th:nth-child(2), td.descripcion { min-width: 180px; }
     .login-card { padding: 28px 22px; }
 }
+
+/* Paleta compartida con Tecnico y Administrador. */
+header { background: #112641; border-color: #112641; border-top-color: #286ce0; }
+header .marca { color: #fff; }
+header #usuario { color: #b4c4d8; }
+header nav a { color: #c7d5e5; }
+header nav a:hover { background: #1d3c5e; color: #fff; }
+header nav a[aria-current="page"] { background: #286ce0; color: #fff; }
+header .cerrar-sesion { color: #deebfa; }
+header .cerrar-sesion:hover { background: #1d3c5e; }
+header :focus-visible { outline-color: #8cc4ff; }
